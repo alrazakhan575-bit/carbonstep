@@ -1,0 +1,13 @@
+@import "tailwindcss";
+@theme{--color-forest:#123a29;--color-leaf:#2f7d4a;--color-lime:#b9e35a;--color-paper:#f3f7ee;--font-sans:'Figtree',system-ui,sans-serif;--font-display:'Bricolage Grotesque',system-ui,sans-serif}
+body{@apply bg-paper text-forest font-sans}
+h1,h2,h3{@apply font-display}
+@layer components{
+.card{@apply rounded-2xl bg-white border border-forest/10 p-5}
+.btn{@apply rounded-xl bg-forest text-white px-4 py-2.5 font-semibold cursor-pointer hover:bg-leaf disabled:opacity-50}
+.field{@apply w-full rounded-xl border border-forest/20 bg-white px-3 py-2.5 mt-1}
+}
+.leaf{transform-box:fill-box;transform-origin:center;animation:pop .6s both}
+.tree{transform-origin:50% 100%;animation:grow .9s ease-out}
+@keyframes pop{from{scale:0}}@keyframes grow{from{transform:scale(.92)}}
+@media(prefers-reduced-motion:reduce){.leaf,.tree{animation:none}}
